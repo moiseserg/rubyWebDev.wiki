@@ -18,7 +18,7 @@ Las características más sobresalientes de Ruby on Rails son:
 * Soporte de números racionales, complejos y números grandes.
 * Implementación en las tres plataformas más importantes: Windows, Mac y Linux.
 * Rails es un framework para el desarrollo de  aplicaciones Web en lenguaje Ruby, las principales principios sobre los que está desarrollado son:
-* Active Record
-* Convención sobre Configuración (CoC)
-* Don't Repeat Yourself (DRY)
-* Modelo - Vista - Controlador (MVC)
+> * Active Record
+> * Convención sobre Configuración (CoC)
+> * Don't Repeat Yourself (DRY)
+> * Modelo - Vista - Controlador (MVC)

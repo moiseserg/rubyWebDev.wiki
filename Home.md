@@ -2,3 +2,8 @@
 * [Introducción a Ruby on Rails](https://github.com/moiseserg/rubyWebDev/wiki/Introducci%C3%B3n-a-Ruby-on-Rails)
 * [Active Record](https://github.com/moiseserg/rubyWebDev/wiki/Active-Record)
 * [Convención sobre configuración](https://github.com/moiseserg/rubyWebDev/wiki/Convenci%C3%B3n-sobre-configuraci%C3%B3n)
+* [Creación de un proyecto en Rails](https://github.com/moiseserg/rubyWebDev/wiki/Creaci%C3%B3n-de-un-proyecto-en-Rails)
+
+
+
+

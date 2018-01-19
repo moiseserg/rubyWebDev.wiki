@@ -27,7 +27,8 @@ Para lo que el sistema generará la siguiente salida:
 
 y de forma automática ejecutará la instrucción bundle install que instala las gemas que se cargan por default al proyecto.
 ```
-      run  bundle install 
+run  bundle install 
+
 Fetching gem metadata from https://rubygems.org/.......... 
 Fetching gem metadata from https://rubygems.org/.. 
 Resolving dependencies... 

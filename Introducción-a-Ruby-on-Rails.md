@@ -7,7 +7,7 @@ A partir de la versión 1.9 Ruby es implementado usando YARV (Yet Another Ruby V
 ## Características más sobresalientes del lenguaje
 Las características más sobresalientes de Ruby on Rails son:
 
-* Orientado a objetos, hace uso de herencia, mixins (cuya definición contiene atributos y métodos obtenidos de más de una clase [2]).
+* Orientado a objetos, hace uso de herencia, mixins (cuya definición contiene atributos y métodos obtenidos de más de una clase [[2]](https://github.com/moiseserg/rubyWebDev/wiki/Referencias)).
 * Tipado dinámico de datos: que implica que los métodos y propiedades de un objeto se determinan en tiempo de ejecución.
 * Duck typing que permite polimorfismo sin herencia, bajo este concepto el programador se confía en la existencia de los métodos necesarios en tiempo de ejecución para la ejecución de la funcionalidad requerida a pesar de un cambio de tipo de datos que cambie dinámicamente en tiempo de ejecución.
 * Todo es una expresión y todo se ejecuta imperativamente, incluso las declaraciones.

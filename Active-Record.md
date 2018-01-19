@@ -1,0 +1,4 @@
+Active Record
+Active Record [[3]](https://github.com/moiseserg/rubyWebDev/wiki/Referencias) es un patrón arquitectónico que permite almacenar datos en bases de datos relacionales de manera persistentes a través de un modelo. La interfaz de un objeto conforme a este patrón incluye operaciones para inserar, actualizar y remover datos de una tabla dentro de la base de datos.
+
+Cuando se crea una instancia de la clase (*create*), se agrega un registro a la tabla, de esta forma cada instancia es asociada a un registro dentro de la tabla. Si se actualiza una instancia del objeto, el registro correspondiente en la tabla también es actualizado. La clase implementa métodos para acceder por filas o por columnas, a las propiedades de la tabla, el listado de todos los elementos de la tabla, entre otros.

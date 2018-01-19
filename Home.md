@@ -3,6 +3,9 @@
 ## Instalacion 
 * [Proceso de instalación en varias plataformas](https://github.com/moiseserg/rubyWebDev/wiki/Instalacion-de-RVM)
 
+## Tutoriales de Ruby
+* [Learn Ruby](https://www.codeschool.com/learn/ruby)
+
 ## Primeros pasos en Ruby
 * [Introducción a Ruby on Rails](https://github.com/moiseserg/rubyWebDev/wiki/Introducci%C3%B3n-a-Ruby-on-Rails)
 * [Active Record](https://github.com/moiseserg/rubyWebDev/wiki/Active-Record)

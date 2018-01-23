@@ -96,6 +96,10 @@ Processing by Rails::WelcomeController#index as HTML
   Rendered /home/emmanuel/.rbenv/versions/2.5.0/lib/ruby/gems/2.5.0/gems/railties-5.1.4/lib/rails/templates/rails/welcome/index.html.erb (13.1ms)
 Completed 200 OK in 266ms (Views: 39.4ms)
 ```
+
+La salida obtenida es la siguiente usando el puerto indicado por el servidor:
+
 ![empresa server](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empresaServer.png)
+
 
 

@@ -49,3 +49,27 @@ bundle install
 Se puede apreciar la estructura del proyecto usando un navegador de archivos, se tendrán las siguientes carpetas y archivos que se muestran en la figura:
 
 ![estructura](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empresa01.png)
+
+
+Entre las carpetas que se instalan, se listan las de uso más común:
+
+| Carpeta | Descripción   |
+| :------ | :------------ |
+| app/    | Esta carpeta contiene el núcleo de la aplicación incluye los modelos, vistas, controladores y los helpers.     |
+| app/assets | Contiene las hojas de estilo en cascada (CSS), archivos JavaScript y las imágenes que se deseen cargar al proyecto de manera local.  |
+| bin/       | Archivos binarios ejecutables  |
+| config/     |  Archivos de configuración     |
+| db/       | Archivos para la base de datos |
+| lib/       | Módulos de librerias           |
+| log/       |  Archivos de registro            |
+| public/   | Páginas de errores y páginas que se cargarán de manera pública. |
+| test/   | Esta carpeta guarda los archivos para pruebas usando comunmente rspec o cucumber |
+| tmp/   |  Archivos temporales  |
+| vendor/ |  Código de plugins y algunas gemas de terceros. |
+| README.rdoc | Descripción breve de la aplicación |
+| Rakefile  | Archivo usado para el comando rake |
+| Gemfile  | Archivo de configuración de las gemas que se usarán en el proyecto. |
+| .gitignore | Patrones de archivos que no se subirán al servidor git – por ejemplo archivos temporales que generan los editores de texto cuando se están modificando los archivos.  |
+
+
+

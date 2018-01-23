@@ -66,7 +66,7 @@ Entre las carpetas que se instalan, se listan las de uso más común:
 | test/   | Esta carpeta guarda los archivos para pruebas usando comunmente rspec o cucumber |
 | tmp/   |  Archivos temporales  |
 | vendor/ |  Código de plugins y algunas gemas de terceros. |
-| README.rdoc | Descripción breve de la aplicación |
+| README.md | Descripción breve de la aplicación para que aparezca en el git |
 | Rakefile  | Archivo usado para el comando rake |
 | Gemfile  | Archivo de configuración de las gemas que se usarán en el proyecto. |
 | .gitignore | Patrones de archivos que no se subirán al servidor git – por ejemplo archivos temporales que generan los editores de texto cuando se están modificando los archivos.  |

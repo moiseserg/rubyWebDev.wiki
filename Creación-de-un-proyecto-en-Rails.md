@@ -116,5 +116,53 @@ Si el modelo de empleado tiene los siguientes campos:
 
 <sub>*no se usan acentos ya que los modelos se crean usando el alfabeto inglés.</sub>
 
+La línea que permite generar este modelo usando scaffold es la siguiente:
+
+```ruby
+$ rails generate scaffold Empleado nombre:string direccion:text edad:integer  
+```
+
+La ejecución genera la siguiente salida:
+
+```shell
+$ rails generate scaffold Empleado nombre:string direccion:text edad:integer  
+Running via Spring preloader in process 25418
+      invoke  active_record
+      create    db/migrate/20180123172257_create_empleados.rb
+      create    app/models/empleado.rb
+      invoke    test_unit
+      create      test/models/empleado_test.rb
+      create      test/fixtures/empleados.yml
+      invoke  resource_route
+       route    resources :empleados
+      invoke  scaffold_controller
+      create    app/controllers/empleados_controller.rb
+      invoke    erb
+      create      app/views/empleados
+      create      app/views/empleados/index.html.erb
+      create      app/views/empleados/edit.html.erb
+      create      app/views/empleados/show.html.erb
+      create      app/views/empleados/new.html.erb
+      create      app/views/empleados/_form.html.erb
+      invoke    test_unit
+      create      test/controllers/empleados_controller_test.rb
+      invoke    helper
+      create      app/helpers/empleados_helper.rb
+      invoke      test_unit
+      invoke    jbuilder
+      create      app/views/empleados/index.json.jbuilder
+      create      app/views/empleados/show.json.jbuilder
+      create      app/views/empleados/_empleado.json.jbuilder
+      invoke  test_unit
+      create    test/system/empleados_test.rb
+      invoke  assets
+      invoke    coffee
+      create      app/assets/javascripts/empleados.coffee
+      invoke    scss
+      create      app/assets/stylesheets/empleados.scss
+      invoke  scss
+      create    app/assets/stylesheets/scaffolds.scss
+```
+
 
 

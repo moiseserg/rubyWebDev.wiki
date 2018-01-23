@@ -72,4 +72,30 @@ Entre las carpetas que se instalan, se listan las de uso más común:
 | .gitignore | Patrones de archivos que no se subirán al servidor git – por ejemplo archivos temporales que generan los editores de texto cuando se están modificando los archivos.  |
 
 
+## Lanzamiento del servicio Web
+
+Para poder lanzar la aplicación se ejecuta el siguiente comando:
+```ruby
+rails server
+```
+Aquí un ejemplo de la salida generada por el comando:
+```
+$ rails server
+=> Booting Puma
+=> Rails 5.1.4 application starting in development 
+=> Run `rails server -h` for more startup options
+Puma starting in single mode...
+* Version 3.11.2 (ruby 2.5.0-p0), codename: Love Song
+* Min threads: 5, max threads: 5
+* Environment: development
+* Listening on tcp://0.0.0.0:3000
+Use Ctrl-C to stop
+Started GET "/" for 127.0.0.1 at 2018-01-23 10:59:48 -0600
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /home/emmanuel/.rbenv/versions/2.5.0/lib/ruby/gems/2.5.0/gems/railties-5.1.4/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /home/emmanuel/.rbenv/versions/2.5.0/lib/ruby/gems/2.5.0/gems/railties-5.1.4/lib/rails/templates/rails/welcome/index.html.erb (13.1ms)
+Completed 200 OK in 266ms (Views: 39.4ms)
+```
+![empresa server](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empresaServer.png)
+
 

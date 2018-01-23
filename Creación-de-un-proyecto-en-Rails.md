@@ -396,3 +396,59 @@ $ tree
 En la siguiente imagen se muestran algunos de los archivos generados.
 ![arbol](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/tree.png)
 
+
+Después de crearse los archivos, la base de datos debe ser actualizada para poder enseguida hacer conexiones para insertar, consultar ... información acerca del nuevo elemento creado, esto se hace usando:
+
+```rails
+$ rails db:migrate RAILS_ENV=development
+```
+
+La ejecución genera una salida como la siguiente:
+
+
+```rails
+$ rails db:migrate RAILS_ENV=development
+== 20180123181704 CreateEmpleados: migrating ==================================
+-- create_table(:empleados)
+   -> 0.0662s
+== 20180123181704 CreateEmpleados: migrated (0.0663s) =========================
+```
+
+El no hacer dicha instrucción genera un mensaje de error como el siguiente cuando se accede a empleados:
+![arbol](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/migrateEmpleados.png)
+
+
+
+
+## CRUD  (Create, Read, Update, Destroy) 
+
+Puedes ingresar a la página indicada por rails server y se pueden usar las operaciones
+* Crear
+* Leer
+* Actualizar
+* Destruir 
+
+sobre la tabla empleados, la página generada es como la siguiente:
+
+![arbol](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/localhostEmpleados.png)
+
+Se aprecia:
+* **http://localhost:3000/empleados** la ruta con la que se entró a los elementos de la tabla empleados
+* Al inicio (imagen de la izquierda) está vacía la lista de empleados.
+* Enseguida, al hacer clic en *New Empleado* se pueden insertar los datos de un nuevo empleado según se especificaron los campos: nombre, dirección y edad. 
+* Muestra una ventana de tipo *Read* es decir muestra el dato insertado.
+* Si se regresa a **http://localhost:3000/empleados** ya aparece el empleado insertado.
+
+
+En la interfaz de phpMySQL puede verificarse la creación y estructura de los empleados.
+![arbol](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empleados01.png)
+![arbol](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empleados02.png)
+
+
+
+
+
+
+
+
+

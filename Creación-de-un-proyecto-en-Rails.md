@@ -363,6 +363,13 @@ production:
   database: pizzeria_production
   username: pizzeria
   password: <%= ENV['PIZZERIA_DATABASE_PASSWORD'] %>
-
-
 ```
+
+
+En caso de haber seleccionado SQLite o MySQL, las gemas también cambian. El archivo **Gemfile** de cada aplicación tiene la gema de acuerdo al gestor de BD que se haya seleccionado:
+
+![database](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/database.png)
+
+
+
+

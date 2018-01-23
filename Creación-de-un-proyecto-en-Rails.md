@@ -97,9 +97,24 @@ Processing by Rails::WelcomeController#index as HTML
 Completed 200 OK in 266ms (Views: 39.4ms)
 ```
 
-La salida obtenida es la siguiente usando el puerto indicado por el servidor:
+La salida obtenida es la siguiente usando la url y puerto indicados por la orden `rails server`:
 
 ![empresa server](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empresaServer.png)
+
+
+## Creación del modelo Empleado
+
+Se puede crear un modelo usando *scaffold*, esto es un script que genera de manera automática los archivos de modelo, vista y controlador necesarios. En caso de haber instalado **rspec** genera los archivos para las pruebas CRUD de manera automática.
+
+Si el modelo de empleado tiene los siguientes campos:
+
+| Campo   |  Tipo | 
+| :-----   | :----- | 
+| nombre|  string  - cadena de texto| 
+| direccion* |  text  - cadena de texto larga| 
+| edad | Integer – valor entero| 
+
+<sub>*no se usan acentos ya que los modelos se crean usando el alfabeto inglés.</sub>
 
 
 

@@ -1,3 +1,5 @@
+Una introducción más completa: [Getting Started with Rails](http://guides.rubyonrails.org/getting_started.html)
+
 Para mostrar lo anterior supongamos que se desea generar un sistema para una empresa maquiladora, para dicha empresa es necesario tener datos de los empleados y las tareas que realizará cada empleado.
 
 Lo primero que se debe hacer es crear el proyecto empresa, para ello se usará la instrucción

@@ -102,6 +102,130 @@ La salida obtenida es la siguiente usando la url y puerto indicados por la orden
 ![empresa server](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empresaServer.png)
 
 
+
+## Configuración de la base de datos 
+
+Para configurar el acceso a BD, abrir el archivo **config/database.yml**, si está configurado el proyecto usando SQLite, podrá ver algo como lo siguiente:
+
+```shell
+# SQLite version 3.x
+#   gem install sqlite3
+#
+#   Ensure the SQLite 3 gem is defined in your Gemfile
+#   gem 'sqlite3'
+#
+default: &default
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  <<: *default
+  database: db/development.sqlite3
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  database: db/test.sqlite3
+
+production:
+  <<: *default
+  database: db/production.sqlite3
+```
+
+Si la configuración es para usar con MySQL, el archivo será como el siguiente:
+
+
+```shell
+# MySQL. Versions 5.1.10 and up are supported.
+#
+# Install the MySQL driver
+#   gem install mysql2
+#
+# Ensure the MySQL gem is defined in your Gemfile
+#   gem 'mysql2'
+#
+# And be sure to use new-style password hashing:
+#   http://dev.mysql.com/doc/refman/5.7/en/old-client.html
+#
+default: &default
+  adapter: mysql2
+  encoding: utf8
+  pool: <%= ENV.fetch(  "RAILS_MAX_THREADS") { 5 } %>
+  username: root
+  password: password
+  socket: /var/run/mysqld/mysqld.sock
+
+development:
+  <<: *default
+  database: pizzeria_development
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  database: pizzeria_test
+
+# As with config/secrets.yml, you never want to store sensitive information,
+# like your database password, in your source code. If your source code is
+# ever seen by anyone, they now have access to your database.
+#
+# Instead, provide the password as a unix environment variable when you boot
+# the app. Read http://guides.rubyonrails.org/configuring.html#configuring-a-database
+# for a full rundown on how to provide these environment variables in a
+# production deployment.
+#
+# On Heroku and other platform providers, you may have a full connection URL
+# available as an environment variable. For example:
+#
+#   DATABASE_URL="mysql2://myuser:mypass@localhost/somedatabase"
+#
+# You can use this database configuration with:
+#
+#   production:
+#     url: <%= ENV['DATABASE_URL'] %>
+#
+production:
+  <<: *default
+  database: pizzeria_production
+  username: pizzeria
+  password: <%= ENV['PIZZERIA_DATABASE_PASSWORD'] %>
+```
+
+
+En caso de haber seleccionado SQLite o MySQL, las gemas también cambian. El archivo **Gemfile** de cada aplicación tiene la gema de acuerdo al gestor de BD que se haya seleccionado:
+
+![database](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/database.png)
+
+Cualquier cambio a las gemas requiere la actualización usando **bundle install** desde la raíz del proyecto.
+
+## Creación de la base de datos con MySQL
+
+Para crear la base de datos y probar la comunicación, deberá usar el comando **rake db:create**
+
+```shell 
+$ rake db:create
+Created database 'empresa_development'
+Created database 'empresa_test'
+```
+
+* La interfaz de phpMyAdmin mostraría la base de datos creada, tal como lo indica el archivo **config/database.yml**
+
+![database](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empresaDB.png)
+
+
+Después de ejecutar la orden explicada anteriormente:
+
+```ruby
+$ rails generate scaffold Empleado nombre:string direccion:text edad:integer  
+```
+
+deberá poder ver los cambios en la tabla generada como empleados
+
+
 ## Creación del modelo Empleado
 
 Se puede crear un modelo usando *scaffold*, esto es un script que genera de manera automática los archivos de modelo, vista y controlador necesarios. En caso de haber instalado **rspec** genera los archivos para las pruebas CRUD de manera automática.
@@ -271,111 +395,4 @@ $ tree
 
 En la siguiente imagen se muestran algunos de los archivos generados.
 ![arbol](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/tree.png)
-
-
-## Configuración de la base de datos 
-
-Para configurar el acceso a BD, abrir el archivo **config/database.yml**, si está configurado el proyecto usando SQLite, podrá ver algo como lo siguiente:
-
-```shell
-# SQLite version 3.x
-#   gem install sqlite3
-#
-#   Ensure the SQLite 3 gem is defined in your Gemfile
-#   gem 'sqlite3'
-#
-default: &default
-  adapter: sqlite3
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  timeout: 5000
-
-development:
-  <<: *default
-  database: db/development.sqlite3
-
-# Warning: The database defined as "test" will be erased and
-# re-generated from your development database when you run "rake".
-# Do not set this db to the same as development or production.
-test:
-  <<: *default
-  database: db/test.sqlite3
-
-production:
-  <<: *default
-  database: db/production.sqlite3
-```
-
-Si la configuración es para usar con MySQL, el archivo será como el siguiente:
-
-
-```shell
-# MySQL. Versions 5.1.10 and up are supported.
-#
-# Install the MySQL driver
-#   gem install mysql2
-#
-# Ensure the MySQL gem is defined in your Gemfile
-#   gem 'mysql2'
-#
-# And be sure to use new-style password hashing:
-#   http://dev.mysql.com/doc/refman/5.7/en/old-client.html
-#
-default: &default
-  adapter: mysql2
-  encoding: utf8
-  pool: <%= ENV.fetch(  "RAILS_MAX_THREADS") { 5 } %>
-  username: root
-  password: password
-  socket: /var/run/mysqld/mysqld.sock
-
-development:
-  <<: *default
-  database: pizzeria_development
-
-# Warning: The database defined as "test" will be erased and
-# re-generated from your development database when you run "rake".
-# Do not set this db to the same as development or production.
-test:
-  <<: *default
-  database: pizzeria_test
-
-# As with config/secrets.yml, you never want to store sensitive information,
-# like your database password, in your source code. If your source code is
-# ever seen by anyone, they now have access to your database.
-#
-# Instead, provide the password as a unix environment variable when you boot
-# the app. Read http://guides.rubyonrails.org/configuring.html#configuring-a-database
-# for a full rundown on how to provide these environment variables in a
-# production deployment.
-#
-# On Heroku and other platform providers, you may have a full connection URL
-# available as an environment variable. For example:
-#
-#   DATABASE_URL="mysql2://myuser:mypass@localhost/somedatabase"
-#
-# You can use this database configuration with:
-#
-#   production:
-#     url: <%= ENV['DATABASE_URL'] %>
-#
-production:
-  <<: *default
-  database: pizzeria_production
-  username: pizzeria
-  password: <%= ENV['PIZZERIA_DATABASE_PASSWORD'] %>
-```
-
-
-En caso de haber seleccionado SQLite o MySQL, las gemas también cambian. El archivo **Gemfile** de cada aplicación tiene la gema de acuerdo al gestor de BD que se haya seleccionado:
-
-![database](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/database.png)
-
-Cualquier cambio a las gemas requiere la actualización usando **bundle install** desde la raíz del proyecto.
-
-
-La interfaz de phpMyAdmin mostraría la base de datos creada 
-
-![database](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empresaDB.png)
-
-
 

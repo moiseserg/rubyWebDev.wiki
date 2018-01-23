@@ -7,7 +7,7 @@ rails new empresa
 ```
 
 Para lo que el sistema generará la siguiente salida: 
-```
+```ruby
 create  
       create  README.md
       create  Rakefile
@@ -124,7 +124,7 @@ $ rails generate scaffold Empleado nombre:string direccion:text edad:integer
 
 La ejecución genera la siguiente salida:
 
-```shell
+```ruby
 $ rails generate scaffold Empleado nombre:string direccion:text edad:integer  
 Running via Spring preloader in process 25418
       invoke  active_record
@@ -164,5 +164,109 @@ Running via Spring preloader in process 25418
       create    app/assets/stylesheets/scaffolds.scss
 ```
 
+Es importante verificar la estructura de archivos que ha sido cambiada:
+
+Anteriormente, parte de los directorios y archivos era la siguiente:
+```
+$ tree
+.
+├── app
+│   ├── assets
+│   │   ├── javascripts
+│   │   │   ├── application.js
+│   │   │   ├── cable.js
+│   │   │   └── channels
+│   │   └── stylesheets
+│   │       └── application.css
+│   ├── controllers
+│   │   ├── application_controller.rb
+│   │   └── concerns
+│   ├── helpers
+│   │   └── application_helper.rb
+│   ├── models
+│   │   ├── application_record.rb
+│   │   └── concerns
+│   └── views
+│       └── layouts
+│           ├── application.html.erb
+│           ├── mailer.html.erb
+│           └── mailer.text.erb
+├── db
+│   └── seeds.rb
+├── test
+│   ├── application_system_test_case.rb
+│   ├── controllers
+│   ├── fixtures
+│   │   └── files
+│   ├── helpers
+│   ├── integration
+│   ├── mailers
+│   ├── models
+│   ├── system
+│   └── test_helper.rb
+
+```
+
+Se muestran las partes donde se agregaron los archivos usando scaffold:
+
+```
+$ tree
+.
+├── app
+│   ├── assets
+│   │   ├── javascripts
+│   │   │   ├── application.js
+│   │   │   ├── cable.js
+│   │   │   ├── channels
+│   │   │   └── empleados.coffee
+│   │   └── stylesheets
+│   │       ├── application.css
+│   │       ├── empleados.scss
+│   │       └── scaffolds.scss
+│   ├── controllers
+│   │   ├── application_controller.rb
+│   │   ├── concerns
+│   │   └── empleados_controller.rb
+│   ├── helpers
+│   │   ├── application_helper.rb
+│   │   └── empleados_helper.rb
+│   ├── models
+│   │   ├── application_record.rb
+│   │   ├── concerns
+│   │   └── empleado.rb
+│   └── views
+│       ├── empleados
+│       │   ├── edit.html.erb
+│       │   ├── _empleado.json.jbuilder
+│       │   ├── _form.html.erb
+│       │   ├── index.html.erb
+│       │   ├── index.json.jbuilder
+│       │   ├── new.html.erb
+│       │   ├── show.html.erb
+│       │   └── show.json.jbuilder
+│       └── layouts
+│           ├── application.html.erb
+│           ├── mailer.html.erb
+│           └── mailer.text.erb
+├── db
+│   ├── migrate
+│   │   └── 20180123172257_create_empleados.rb
+│   └── seeds.rb
+├── test
+│   ├── application_system_test_case.rb
+│   ├── controllers
+│   │   └── empleados_controller_test.rb
+│   ├── fixtures
+│   │   ├── empleados.yml
+│   │   └── files
+│   ├── helpers
+│   ├── integration
+│   ├── mailers
+│   ├── models
+│   │   └── empleado_test.rb
+│   ├── system
+│   │   └── empleados_test.rb
+│   └── test_helper.rb
+```
 
 

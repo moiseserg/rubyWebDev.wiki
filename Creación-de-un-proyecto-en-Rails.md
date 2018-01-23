@@ -373,5 +373,9 @@ En caso de haber seleccionado SQLite o MySQL, las gemas también cambian. El arc
 Cualquier cambio a las gemas requiere la actualización usando **bundle install** desde la raíz del proyecto.
 
 
+La interfaz de phpMyAdmin mostraría la base de datos creada 
+
+![database](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empresaDB.png)
+
 
 

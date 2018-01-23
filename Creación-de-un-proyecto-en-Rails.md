@@ -440,8 +440,12 @@ Se aprecia:
 * Si se regresa a **http://localhost:3000/empleados** ya aparece el empleado insertado.
 
 
-En la interfaz de phpMySQL puede verificarse la creación y estructura de los empleados.
+En la interfaz de phpMySQL puede verificarse:
+
+* La estructura de los empleados.
 ![arbol](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empleados01.png)
+
+* y el contenido (opción examinar). 
 ![arbol](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/empleados02.png)
 
 

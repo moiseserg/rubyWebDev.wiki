@@ -126,9 +126,13 @@ bundle install
 Probar que se pueda cargar la página sin problemas.
 
 Agregar en el archivo `/app/assets/javascripts/application.js` las siguientes líneas:
+
+```
 //= require jquery3
 //= require popper
 //= require bootstrap-sprockets
+```
+
 
 ## Agregando un modal 
 Por ejemplo, agregar al contenido del archivo `index.html.erb` el código de [live demo](https://getbootstrap.com/docs/4.0/components/modal/#live-demo)

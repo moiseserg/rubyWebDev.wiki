@@ -79,6 +79,20 @@ $ rake db:migrate
 
 Se usará la información de [bootstrap rubygem](https://github.com/twbs/bootstrap-rubygem#bootstrap-ruby-gem--)
 
+1. Agregar  bootstrap al archivo **Gemfile** (en la raíz del proyecto):
+
+```
+gem 'bootstrap', '~> 4.0.0'
+```
+
+y ejecutar la siguiente línea en la raíz del proyecto para instalar la gema.
+
+```
+bundle install 
+```
+
+
+
 
 
 

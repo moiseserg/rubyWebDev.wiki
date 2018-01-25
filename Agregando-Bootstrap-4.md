@@ -91,8 +91,14 @@ y ejecutar la siguiente línea en la raíz del proyecto para instalar la gema.
 bundle install 
 ```
 
+## Importando bootstrap
 
 
+Modificar el archivo `app/assets/stylesheets/application.scss`,  agregar al final el siguiente fragmento:
+
+```
+@import "bootstrap";
+```
 
 
 

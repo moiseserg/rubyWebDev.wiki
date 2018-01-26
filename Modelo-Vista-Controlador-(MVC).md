@@ -40,7 +40,7 @@ Revisar la siguiente referencia para mayor detalle [Active Record Validations](h
 
 Entre los archivos que se generan para la vista, destaca el archivo `_form.html.erb` en la carpeta **app/views/empleado/**,  este archivo contiene una forma que se cargará cada que se desee crear un nuevo Empleado o editar (update) su contenido. El formato ERB es interno de Ruby, significa *Embedded Ruby*  sirve para evaluar código Ruby y generar código HTML  de manera dinámica - de manera similar a PHP.
 
-```ruby
+```erb
 <%= form_with(model: empleado, local: true) do |form| %>
   <% if empleado.errors.any? %>
     <div id="error_explanation">
@@ -75,5 +75,205 @@ Entre los archivos que se generan para la vista, destaca el archivo `_form.html.
 <% end %>
 ```
 
+
+Otro archivo generado en esta carpeta es el archivo `index.html.erb`, éste se ejecuta para listar a todos los empleados (invoca a Empleado.all de manera interna) y muestra en una tabla los datos de los empleados actuales en la tabla. Además genera de manera automática las ligas para poder Crear un nuevo Empleado, Mostrar, Modificar y Eliminar algún Empleado seleccionado. A esto se le llama **CRUD (Create, Read, Update, Remove)* por sus siglas en inglés.
+
+```erb
+<p id="notice"><%= notice %></p>
+
+<h1>Empleados</h1>
+
+<table class="table table-striped">
+  <thead>
+    <tr class="bg-ligt" >
+      <th>Nombre</th>
+      <th>Direccion</th>
+      <th>Edad</th>
+      <th colspan="3" class="text-center">Comandos</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @empleados.each do |empleado| %>
+      <tr>
+        <td><%= empleado.nombre %></td>
+        <td><%= empleado.direccion %></td>
+        <td><%= empleado.edad %></td>
+        <td><%= link_to ' Mostrar', empleado, :class => 'btn  btn-success btn-sm fa fa-cart-arrow-down'  %>	  </td>
+        <td><%= link_to 'Edit', edit_empleado_path(empleado), :class => 'btn  btn-info btn-sm'  %></td>
+        <td><%= link_to 'Destroy', empleado, method: :delete, data: { confirm: 'Estas seguro?' }, :class => 'btn  btn-danger btn-sm'  %></td>
+
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'Nuevo empleado', new_empleado_path %>
+
+```
+
+
+### Controlador
+El archivo `controllers/empleados_controller.rb` contiene el controlador para el empleado que consiste en la lógica que manipulará al modelo. 
+
+Por ejemplo al momento de crear un empleado se ejecuta la instrucción **save** de la variable `@empleado` (@ implica que es una instancia interna de tipo empleado y ejecuta el método **save** para guardarlo en la tabla), si se puede guardar el empleado genera un mensaje de éxito en este caso `'Empleado was successfully created.'`, en caso contrario manda un mensaje de error. Algo análogo sucede al momento de actualizar (update) un empleado.
+
+
+```ruby
+class EmpleadosController < ApplicationController
+  before_action :set_empleado, only: [:show, :edit, :update, :destroy]
+
+  # GET /empleados
+  # GET /empleados.json
+  def index
+    @empleados = Empleado.all
+  end
+
+  # GET /empleados/1
+  # GET /empleados/1.json
+  def show
+  end
+
+  # GET /empleados/new
+  def new
+    @empleado = Empleado.new
+  end
+
+  # GET /empleados/1/edit
+  def edit
+  end
+
+  # POST /empleados
+  # POST /empleados.json
+  def create
+    @empleado = Empleado.new(empleado_params)
+
+    respond_to do |format|
+      if @empleado.save
+        format.html { redirect_to @empleado, notice: 'Empleado was successfully created.' }
+        format.json { render :show, status: :created, location: @empleado }
+      else
+        format.html { render :new }
+        format.json { render json: @empleado.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # PATCH/PUT /empleados/1
+  # PATCH/PUT /empleados/1.json
+  def update
+    respond_to do |format|
+      if @empleado.update(empleado_params)
+        format.html { redirect_to @empleado, notice: 'Empleado was successfully updated.' }
+        format.json { render :show, status: :ok, location: @empleado }
+      else
+        format.html { render :edit }
+        format.json { render json: @empleado.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # DELETE /empleados/1
+  # DELETE /empleados/1.json
+  def destroy
+    @empleado.destroy
+    respond_to do |format|
+      format.html { redirect_to empleados_url, notice: 'Empleado was successfully destroyed.' }
+      format.json { head :no_content }
+    end
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_empleado
+      @empleado = Empleado.find(params[:id])
+    end
+
+    # Never trust parameters from the scary internet, only allow the white list through.
+    def empleado_params
+      params.require(:empleado).permit(:nombre, :direccion, :edad)
+    end
+end
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
+
+
+
+
+```
+
+```
 
 

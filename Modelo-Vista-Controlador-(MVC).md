@@ -199,4 +199,77 @@ end
 
 ```
 
+# Validaciones
 
+Las validaciones son métodos que ayudan a asegurarse que los datos que se van a introducir a la base de datos son correctos bajo ciertas especificaciones.  Son una forma conveniente de probar y mantener la base de datos consistente. Rails implementa a nivel del modelo una cantidad que se puede considera que cumple con la mayoría de las circunstancias [7](http://guides.rubyonrails.org/active_record_validations.html)
+
+Los modelos contienen información acerca de las características que pueden ser valores de distintos tipos. Por ejemplo las edades son enteros, por sentido común no se manejan con decimales y tampoco se manejan edades negativas. Dentro del modelo es posible agregar lo que se conoce como validaciones. Algunas validaciones frecuentes son para direcciones de correo (que contengan una arroba), las letras la inicio y posteriormente una fecha válida en el formato YYYYMMDD y una posible homoclave para el RFC, una estructura específica para la  CURP,  longitudes mínimas o máximas de una cadena de texto, inclusive valores mínimos o máximos para alguna cantidad numérica ingresada.
+
+
+Las validaciones pueden ser ejecutadas al momento de crear instancias de un objeto en memoria  (new) o al momento de insertar o actualizar un registro en la base de datos. Las validaciones son ejecutadas antes de insertar los objetos a la base de datos, para evitar la inserción de objetos inválidos (create, create!, save, save!, update, update!).
+
+Existen algunos métodos que ignoran las validaciones y pueden introducir un estado inconsistente a la base de datos, algunos de ellos son [7](http://guides.rubyonrails.org/active_record_validations.html):
+
+* decrement!
+* decrement_counter
+* increment!
+* increment_counter
+* toggle!
+* touch
+* update_all
+* update_attribute
+* update_column
+* update_columns
+* update_counters
+
+`save` también puede ser invocado con el parámetro validate: false para que ignore las validaciones.
+
+```
+save(validate: false)
+```
+
+El método valid? puede ser usado para verificar la válidez de un objeto, este método regresa true o false como resultado de la validación de validez del objeto.
+
+```
+class Empleado < ActiveRecord::Base
+  validates :nombre, presence: true
+end
+```
+ 
+Si se ejecuta en consola, el método valid? arrojará :
+
+```
+Empleado.create(nombre: "Juan").valid? 
+   (0.1ms)  begin transaction 
+  SQL (32.8ms)  INSERT INTO "empleados" ("created_at", "nombre", "updated_at") VALUES (?, ?, ?)  [["created_at", Mon, 10 Feb 2014 13:22:36 UTC +00:00], ["nombre", "Juan"], ["updated_at", Mon, 10 Feb 2014 13:22:36 UTC +00:00]] 
+   (134.2ms)  commit transaction 
+```
+
+```
+Empleado.create(nombre: nil).valid? 
+   (0.2ms)  begin transaction 
+[deprecated] I18n.enforce_available_locales will default to true in the future. If you really want to skip validation of your locale you can set I18n.enforce_available_locales = false to avoid this message. 
+   (0.1ms)  rollback transaction 
+ => false 
+```
+
+Las validaciones pueden ser ejecutadas después de crear una instancia del objeto en memoria con new en el siguiente ejemplo se puede apreciar la validez del objeto en p. Después de crear el objeto (tiene nombre = nil) no es válido, pero al asignarle un nombre, pasa a ser válido. Al momento de crear un objeto q, igualmente no es válido y si se intenta almacenar en la tabla no se podrá completar la transacción.
+
+```ruby
+2.0.0-p247 :009 >  p= Empleado.new 
+ => #<Empleado id: nil, nombre: nil, direccion: nil, edad: nil, created_at: nil, updated_at: nil> 
+2.0.0-p247 :010 > p.errors.messages 
+ => {} 
+2.0.0-p247 :011 > p.valid? 
+ => false 
+2.0.0-p247 :012 > p.nombre='Pedro' 
+ => "Pedro" 
+2.0.0-p247 :013 > p.valid? 
+ => true  
+2.0.0-p247 :014 > q = Empleado.new 
+ => #<Empleado id: nil, nombre: nil, direccion: nil, edad: nil, created_at: nil, updated_at: nil> 
+2.0.0-p247 :015 > q.save 
+   (0.2ms)  begin transaction 
+   (0.1ms)  rollback transaction 
+ => false 
+```

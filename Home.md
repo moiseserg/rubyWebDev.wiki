@@ -15,7 +15,7 @@
 ##  [Agregar bootstrap 4 al proyecto](https://github.com/moiseserg/rubyWebDev/wiki/Agregando-Bootstrap-4)
 
 ## [Modelo Vista controlador](https://github.com/moiseserg/rubyWebDev/wiki/Modelo-Vista-Controlador-(MVC))
-
+* [Validaciones](https://github.com/moiseserg/rubyWebDev/wiki/Modelo-Vista-Controlador-(MVC)#validaciones)
 
 ## [Migraciones](https://github.com/moiseserg/rubyWebDev/wiki/Migraciones)
 

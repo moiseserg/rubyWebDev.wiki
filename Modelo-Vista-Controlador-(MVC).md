@@ -294,6 +294,16 @@ Rails provee métodos para ayudar a validar la mayor cantidad posible de escenar
 
 Para el caso del empleado, se utiliza presence, pero también se puede pedir una longitud mínima en el texto  del nombre y de la dirección  y  que la edad sea un valor entero y mayor que 18. El código que hace dichas validaciones es el siguiente:
 
+```
+class Empleado < ApplicationRecord
+	  validates :nombre, length: {minimum: 5}, presence: true
+	  validates :direccion, length: {minimum: 10}, presence: true
+	  validates :edad, numericality: {only_integer: true, greater_than_or_equal_to: 18}
+end
+```
+
+
+El siguiente fragmento muestra algunas validaciones y el uso del método `valid?`
 
 ```
 irb(main):001:0> p = Empleado.new

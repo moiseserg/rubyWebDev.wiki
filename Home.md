@@ -17,7 +17,7 @@
 ## [Modelo Vista controlador](https://github.com/moiseserg/rubyWebDev/wiki/Modelo-Vista-Controlador-(MVC))
 
 
-## (Migraciones)[https://github.com/moiseserg/rubyWebDev/wiki/Migraciones)
+## [Migraciones](https://github.com/moiseserg/rubyWebDev/wiki/Migraciones)
 
 ## [Referencias](https://github.com/moiseserg/rubyWebDev/wiki/Referencias)
  

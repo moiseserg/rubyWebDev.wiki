@@ -327,3 +327,8 @@ irb(main):009:0> p.valid?
 => false
 
 ```
+
+
+Si se hacen pruebas similares en la página Web pueden verse mensajes como:
+
+![error02](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/error02NuevoEmpleado.png)

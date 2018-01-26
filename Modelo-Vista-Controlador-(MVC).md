@@ -208,19 +208,19 @@ Los modelos contienen información acerca de las características que pueden ser
 
 Las validaciones pueden ser ejecutadas al momento de crear instancias de un objeto en memoria  (new) o al momento de insertar o actualizar un registro en la base de datos. Las validaciones son ejecutadas antes de insertar los objetos a la base de datos, para evitar la inserción de objetos inválidos (create, create!, save, save!, update, update!).
 
-Existen algunos métodos que ignoran las validaciones y pueden introducir un estado inconsistente a la base de datos, algunos de ellos son [7](http://guides.rubyonrails.org/active_record_validations.html):
+Existen algunos métodos que ignoran las validaciones y pueden introducir un estado inconsistente a la base de datos, algunos de ellos son [ [7] ](http://guides.rubyonrails.org/active_record_validations.html):
 
-* decrement!
-* decrement_counter
-* increment!
-* increment_counter
-* toggle!
-* touch
-* update_all
-* update_attribute
-* update_column
-* update_columns
-* update_counters
+* `decrement!`
+* `decrement_counter`
+* `increment!`
+* `increment_counter`
+* `toggle!`
+* `touch`
+* `update_all`
+* `update_attribute`
+* `update_column`
+* `update_columns`
+* `update_counters`
 
 `save` también puede ser invocado con el parámetro validate: false para que ignore las validaciones.
 
@@ -228,7 +228,7 @@ Existen algunos métodos que ignoran las validaciones y pueden introducir un est
 save(validate: false)
 ```
 
-El método valid? puede ser usado para verificar la válidez de un objeto, este método regresa true o false como resultado de la validación de validez del objeto.
+El método `valid?` puede ser usado para verificar la validez de un objeto, este método regresa `true` o `false` como resultado de la validación de validez del objeto.
 
 ```
 class Empleado < ActiveRecord::Base
@@ -236,40 +236,84 @@ class Empleado < ActiveRecord::Base
 end
 ```
  
-Si se ejecuta en consola, el método valid? arrojará :
+Si se ejecuta en consola, el método `valid?` arrojará :
 
 ```
-Empleado.create(nombre: "Juan").valid? 
-   (0.1ms)  begin transaction 
-  SQL (32.8ms)  INSERT INTO "empleados" ("created_at", "nombre", "updated_at") VALUES (?, ?, ?)  [["created_at", Mon, 10 Feb 2014 13:22:36 UTC +00:00], ["nombre", "Juan"], ["updated_at", Mon, 10 Feb 2014 13:22:36 UTC +00:00]] 
-   (134.2ms)  commit transaction 
+irb(main):001:0> Empleado.create(nombre: "Juan").valid?
+   (0.5ms)  SET NAMES utf8,  @@SESSION.sql_mode = CONCAT(CONCAT(@@sql_mode, ',STRICT_ALL_TABLES'), ',NO_AUTO_VALUE_ON_ZERO'),  @@SESSION.sql_auto_is_null = 0, @@SESSION.wait_timeout = 2147483
+   (0.4ms)  BEGIN
+  SQL (0.6ms)  INSERT INTO `empleados` (`nombre`, `created_at`, `updated_at`) VALUES ('Juan', '2018-01-26 18:52:39', '2018-01-26 18:52:39')
+   (57.9ms)  COMMIT
+=> true
+irb(main):002:0> Empleado.all
+  Empleado Load (0.8ms)  SELECT  `empleados`.* FROM `empleados` LIMIT 11
+=> #<ActiveRecord::Relation [
+#<Empleado id: 5, nombre: "Maria", direccion: "Calle Rev. Mex. #22", edad: 20, created_at: "2018-01-26 18:30:45", updated_at: "2018-01-26 18:30:45">, 
+#<Empleado id: 6, nombre: "Juan", direccion: nil, edad: nil, created_at: "2018-01-26 18:52:39", updated_at: "2018-01-26 18:52:39">]>
+irb(main):003:0> 
 ```
+
 
 ```
 Empleado.create(nombre: nil).valid? 
-   (0.2ms)  begin transaction 
-[deprecated] I18n.enforce_available_locales will default to true in the future. If you really want to skip validation of your locale you can set I18n.enforce_available_locales = false to avoid this message. 
-   (0.1ms)  rollback transaction 
- => false 
+   (0.4ms)  BEGIN
+   (0.4ms)  ROLLBACK
+=> false
 ```
 
-Las validaciones pueden ser ejecutadas después de crear una instancia del objeto en memoria con new en el siguiente ejemplo se puede apreciar la validez del objeto en p. Después de crear el objeto (tiene nombre = nil) no es válido, pero al asignarle un nombre, pasa a ser válido. Al momento de crear un objeto q, igualmente no es válido y si se intenta almacenar en la tabla no se podrá completar la transacción.
+Las validaciones pueden ser ejecutadas después de crear una instancia del objeto en memoria con **new** en el siguiente ejemplo se puede apreciar la validez del objeto en **p**. Después de crear el objeto (tiene nombre = nil) no es válido, pero al asignarle un nombre, pasa a ser válido. Al momento de crear un objeto **q**, igualmente no es válido y si se intenta almacenar en la tabla no se podrá completar la transacción. Por otro lado, al guardar **p** en la tabla, éste si se inserta.
 
 ```ruby
-2.0.0-p247 :009 >  p= Empleado.new 
- => #<Empleado id: nil, nombre: nil, direccion: nil, edad: nil, created_at: nil, updated_at: nil> 
-2.0.0-p247 :010 > p.errors.messages 
- => {} 
-2.0.0-p247 :011 > p.valid? 
- => false 
-2.0.0-p247 :012 > p.nombre='Pedro' 
- => "Pedro" 
-2.0.0-p247 :013 > p.valid? 
- => true  
-2.0.0-p247 :014 > q = Empleado.new 
- => #<Empleado id: nil, nombre: nil, direccion: nil, edad: nil, created_at: nil, updated_at: nil> 
-2.0.0-p247 :015 > q.save 
-   (0.2ms)  begin transaction 
-   (0.1ms)  rollback transaction 
- => false 
+irb(main):007:0> p= Empleado.new
+=> #<Empleado id: nil, nombre: nil, direccion: nil, edad: nil, created_at: nil, updated_at: nil>
+irb(main):008:0> p.errors
+=> #<ActiveModel::Errors:0x00007f9d9e456d00 @base=#<Empleado id: nil, nombre: nil, direccion: nil, edad: nil, created_at: nil, updated_at: nil>, @messages={}, @details={}>
+irb(main):009:0> p.errors.messages
+=> {}
+irb(main):011:0> p.valid?
+=> false
+irb(main):012:0>  p.nombre='Pedro'  
+=> "Pedro"
+irb(main):013:0> p.valid?  
+=> true
+irb(main):014:0> q = Empleado.new  
+=> #<Empleado id: nil, nombre: nil, direccion: nil, edad: nil, created_at: nil, updated_at: nil>
+irb(main):015:0> p.save
+   (0.4ms)  BEGIN
+  SQL (0.6ms)  INSERT INTO `empleados` (`nombre`, `created_at`, `updated_at`) VALUES ('Pedro', '2018-01-26 18:56:30', '2018-01-26 18:56:30')
+   (30.1ms)  COMMIT
+=> true
+ 
+```
+
+
+# Helpers para validaciones
+
+Rails provee métodos para ayudar a validar la mayor cantidad posible de escenarios (helpers). Cada uno de estos helpers provee un mensaje de error por default que permite identificar el error en el atributo asociado.
+
+
+Para el caso del empleado, se utiliza presence, pero también se puede pedir una longitud mínima en el texto  del nombre y de la dirección  y  que la edad sea un valor entero y mayor que 18. El código que hace dichas validaciones es el siguiente:
+
+
+```
+irb(main):001:0> p = Empleado.new
+   (0.6ms)  SET NAMES utf8,  @@SESSION.sql_mode = CONCAT(CONCAT(@@sql_mode, ',STRICT_ALL_TABLES'), ',NO_AUTO_VALUE_ON_ZERO'),  @@SESSION.sql_auto_is_null = 0, @@SESSION.wait_timeout = 2147483
+=> #<Empleado id: nil, nombre: nil, direccion: nil, edad: nil, created_at: nil, updated_at: nil>
+irb(main):002:0> p.valid?
+=> false
+irb(main):003:0> p.nombre="Karla"
+=> "Karla"
+irb(main):004:0> p.valid?
+=> false
+irb(main):005:0> p.edad=18
+=> 18
+irb(main):006:0> p.direccion="Reforma #23"
+=> "Reforma #23"
+irb(main):007:0> p.valid?
+=> true
+irb(main):008:0> p.edad=17
+=> 17
+irb(main):009:0> p.valid?
+=> false
+
 ```

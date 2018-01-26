@@ -7,7 +7,7 @@ Al momento de interactuar con una aplicación en Rails el navegador envía una s
 ![MVC](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/mvc.png)
 
 
-##  archivos que implementan MVC
+##  Archivos que implementan MVC
 
 ### Modelo
 Dentro de la carpeta **app/models** se crea el archivo `empleado.rb`. A este archivo se le agregan comúnmente validaciones para controlar que los valores que se intenten asignar sean correctos basados en el entorno de la aplicación. Por ejemplo, edades no pueden ser negativas, el RFC que debe empezar con letras y tener una fecha válida, etc.
@@ -27,7 +27,7 @@ end
 
 Si se intenta crear un empleado sin introducir el nombre, genera el siguiente error:
 
-[errorEm](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/errorNuevoEmpleado.png)
+![errorEm](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/errorNuevoEmpleado.png)
 
 
 
@@ -38,5 +38,42 @@ Revisar la siguiente referencia para mayor detalle [Active Record Validations](h
 
 ### Vista
 
-Entre los archivos que se generan para la vista, destaca el archivo `_form.html.erb` este archivo contiene una forma que se cargará cada que se desee crear un nuevo Empleado o editar (update) su contenido. El formato ERB es interno de Ruby, significa *Embedded Ruby*  sirve para evaluar código Ruby y generar código HTML  de manera dinámica – de manera similar a PHP.
+Entre los archivos que se generan para la vista, destaca el archivo `_form.html.erb` en la carpeta **app/views/empleado/**,  este archivo contiene una forma que se cargará cada que se desee crear un nuevo Empleado o editar (update) su contenido. El formato ERB es interno de Ruby, significa *Embedded Ruby*  sirve para evaluar código Ruby y generar código HTML  de manera dinámica - de manera similar a PHP.
+
+```ruby
+<%= form_with(model: empleado, local: true) do |form| %>
+  <% if empleado.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(empleado.errors.count, "error") %> prohibited this empleado from being saved:</h2>
+
+      <ul>
+      <% empleado.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :nombre %>
+    <%= form.text_field :nombre, id: :empleado_nombre %>
+  </div>
+
+  <div class="field">
+    <%= form.label :direccion %>
+    <%= form.text_area :direccion, id: :empleado_direccion %>
+  </div>
+
+  <div class="field">
+    <%= form.label :edad %>
+    <%= form.number_field :edad, id: :empleado_edad %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>
+```
+
+
 

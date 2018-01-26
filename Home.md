@@ -12,12 +12,12 @@
 * [Convención sobre configuración](https://github.com/moiseserg/rubyWebDev/wiki/Convenci%C3%B3n-sobre-configuraci%C3%B3n)
 * [Creación de un proyecto en Rails](https://github.com/moiseserg/rubyWebDev/wiki/Creaci%C3%B3n-de-un-proyecto-en-Rails)
 
-## Bootstrap 4
-* [Agregar bootstrap 4 al proyecto](https://github.com/moiseserg/rubyWebDev/wiki/Agregando-Bootstrap-4)
+##  [Agregar bootstrap 4 al proyecto](https://github.com/moiseserg/rubyWebDev/wiki/Agregando-Bootstrap-4)
 
-## Modelo Vista controlador
-* [MVC](https://github.com/moiseserg/rubyWebDev/wiki/Modelo-Vista-Controlador-(MVC))
+## [Modelo Vista controlador](https://github.com/moiseserg/rubyWebDev/wiki/Modelo-Vista-Controlador-(MVC))
 
+
+## (Migraciones)[https://github.com/moiseserg/rubyWebDev/wiki/Migraciones)
 
 ## [Referencias](https://github.com/moiseserg/rubyWebDev/wiki/Referencias)
  

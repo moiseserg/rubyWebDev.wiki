@@ -329,6 +329,45 @@ irb(main):009:0> p.valid?
 ```
 
 
-Si se hacen pruebas similares en la página Web pueden verse mensajes como:
+Si se hacen pruebas similares en la página Web pueden verse mensajes de error como:
 
 ![error02](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/error02NuevoEmpleado.png)
+
+
+### Algunas validaciones importantes son:
+
+* **acceptance** Este método valida que un checkbox en la interfaz haya sido habilitada. Se usa típicamente cuando se requiere que el usuario esté de acuerdo con los términos de servicio o un concepto análogo. En este caso la aceptación no requiere ser almacenada explícitamente en la base de datos.
+* **validates_associated** Se utiliza cuando el modelo tiene asociaciones con otros modelos y éstos también deben ser validados.
+* **confirmation** Se usa cuando dos campos deben contener exactamente el mismo texto. Por ejemplo cuando hay que validar el correo electrónico en dos cajas de texto distintas.
+* **exclusion** Valida que un atributo no esté incluido dentro de otro conjunto, por ejemplo puede ser utilizado para que cierto texto no encaje dentro de otro, por decir que no acepte alguna url de cierto dominio.
+* **inclusion**
+el opuesto de exclusion.
+* **format** Valida que el valor de entrada cumpla con algún formato, por ejemplo para validar alguna dirección de correo o el RFC.
+* **length** Valida que la longitud del atributo cumpla con alguna propiedad como:
+	* Máxima longitud
+	* Mínima longitudes
+	* Intervalo 
+```ruby
+	class Empleado < ActiveRecord::Base
+	  validates :nombre, length: { minimum: 2 }
+	  validates :direccion, length: { maximum: 500 }
+	  validates :password, length: { in: 6..20 }
+	end
+```
+
+* **numericality**
+Valida que el atributo contenga exclusivamente valores numéricos ya sean enteros  (:only_integer) o de punto flotante.
+Algunas validaciones útiles son:
+	* :greater_than 
+	* :greater_than_or_equal_to 
+	* :equal_to 
+	* :less_than 
+	* :less_than_or_equal_to 
+	* :odd 
+	* :even
+
+* **presence**
+valida que el atributo especificado no esté vacío, usa el método blank?
+* **uniqueness**
+valida que el valor ingresado sea único antes de que sea almacenado en la tabla. Cabe mencionar que no crea la propiedad de *unicidad* en la tabla por lo que pueden ocurrir dos conexiones al mismo tiempo que puedan violar esta validación. Se puede utilizar para crear usuarios únicos, que no se haya registrado el mismo correo anteriormente, entre otros. La validación está implementada haciendo una consulta SQL para validar la unicidad solicitada.
+

@@ -371,3 +371,27 @@ valida que el atributo especificado no esté vacío, usa el método blank?
 * **uniqueness**
 valida que el valor ingresado sea único antes de que sea almacenado en la tabla. Cabe mencionar que no crea la propiedad de *unicidad* en la tabla por lo que pueden ocurrir dos conexiones al mismo tiempo que puedan violar esta validación. Se puede utilizar para crear usuarios únicos, que no se haya registrado el mismo correo anteriormente, entre otros. La validación está implementada haciendo una consulta SQL para validar la unicidad solicitada.
 
+
+
+# Internacionalización 
+
+Rails provee la gema **I18n** para traducción de la aplicación hacia diferentes lenguajes.  Los archivos de traducción están localizados en **config/locales**. En la carpeta hay un archivo en.yml que tiene un ejemplo que puede ser modificado directamente para hacer cambios.
+
+```
+en:
+  hello: "Hello world"
+```
+
+puede cambiarse a:
+```
+en:
+  hello: "Hello world"
+  create: "crear"
+  update: "actualizar"
+```
+
+Esto permitirá que las etiquetas a español.
+
+
+
+

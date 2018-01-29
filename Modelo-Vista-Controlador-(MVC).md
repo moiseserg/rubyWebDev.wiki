@@ -386,12 +386,54 @@ puede cambiarse a:
 ```
 en:
   hello: "Hello world"
-  create: "crear"
-  update: "actualizar"
+
+  helpers:
+    submit:
+      create: "Crear un %{model}"
+      update: "Confirmar cambios al %{model} creado"
 ```
 
 Esto permitirá que las etiquetas a español.
 
 
+![transl](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/translate.png)
 
+Sin embargo, esto es bastante limitado. [I18n](http://guides.rubyonrails.org/i18n.html) provee funciones para cargar páginas en diferentes lenguas. 
+
+
+## Instalación de la gema
+
+Agregar al **Gemfile** dependiendo de la versión de rails:
+```
+gem 'rails-i18n', '~> 5.0.0' # For 5.0.x and 5.1.x
+gem 'rails-i18n', '~> 4.0.0' # For 4.0.x
+gem 'rails-i18n', '~> 3.0.0' # For 3.x
+gem 'rails-i18n', github: 'svenfuchs/rails-i18n', branch: 'master' # For 5.x
+gem 'rails-i18n', github: 'svenfuchs/rails-i18n', branch: 'rails-4-x' # For 4.x
+gem 'rails-i18n', github: 'svenfuchs/rails-i18n', branch: 'rails-3-x' # For 3.x
+```
+
+O ejecutar el comando:
+```
+gem install rails-i18n -v '~> 5.0.0' # For 5.0.x and 5.1.x
+gem install rails-i18n -v '~> 4.0.0' # For 4.0.x
+gem install rails-i18n -v '~> 3.0.0' # For 3.x
+```
+
+En [rails-i18n](https://github.com/svenfuchs/rails-i18n/tree/master/rails/locale/) puede ver archivos de traducción para diferentes lenguas - ubicar: **es-MX.yml** y descargarlo a la carpeta **./config/locale/**
+
+
+## Configuración de locale
+
+Agregar a **config/application.rb** lo siguiente para cargar los archivos de traducción.
+
+```
+	config.i18n.load_path += Dir[Rails.root.join('my', 'locales', '*.{rb,yml}').to_s]
+
+	# Whitelist locales available for the application
+	I18n.available_locales = [:es, :en]
+	 
+	# Set default locale to something other than :en
+	I18n.default_locale = :es
+```
 

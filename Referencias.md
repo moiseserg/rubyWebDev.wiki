@@ -9,3 +9,9 @@
 8. Tipos de datos en RoR. http://overooped.com/post/100354794/ruby-script-generate-scaffold-types
 9. Railroady.  https://github.com/preston/railroady
 10. Generando diagrama de modelos en Rails 3. http://community.logicalbricks.com/node/194
+
+
+### Internacionalización:
+* [Rails Internationalization (I18n) API](http://guides.rubyonrails.org/v2.3.11/i18n.html)
+* [i18n with Ruby on Rails](https://github.com/svenfuchs/rails-i18n/tree/master/rails/locale/)
+* [Youtube: Working with Internationalization](https://www.youtube.com/watch?v=HLb0hEgrXTc)

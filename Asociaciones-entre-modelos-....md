@@ -173,13 +173,16 @@ class Tarea < ApplicationRecord
 end
 ```
 
-De manera automática, se genera **app/models/tarea.rb* con la relación belongs_to :empleado, indicando que una tarea pertenece a un empleado. Por otro lado, hay que agregar has_many: tareas al archivo **app/models/empleado.rb**, para completar la relación:
+De manera automática, se genera **app/models/tarea.rb* con la relación belongs_to :empleado, indicando que una tarea pertenece a un empleado. Por otro lado, hay que agregar `has_many: tareas` al archivo **app/models/empleado.rb**, para completar la relación:
 
 ```ruby
 class Empleado < ApplicationRecord
-	has_many: tareas
+	has_many :tareas
+	validates :nombre, presence: true 
 end
+
 ```
+En el archivo anterior, puede aprovechar para agregar las validaciones que considere necesarias.
 
 
 Recordar que aunque los archivos han sido creados, falta ejecutar los cambios en la base de datos:
@@ -205,3 +208,64 @@ rake db:rollback STEP=2
 ```
 
 Donde el valor indicado por *STEP** es el número de pasos a ejecutar hacia atrás.
+
+
+### Rutas
+
+El archivo **config/routes.rb** también ha cambiado, puede contener algo como lo siguiente:
+
+```ruby
+Rails.application.routes.draw do
+  resources :tareas
+  resources :empleados
+end
+```
+
+haga lo análogo en la interfaz web y podrá verificar que se han agregado las rutas correspondientes.
+
+
+### Controladores
+
+Los controladores pueden verse en:
+
+```
+app/controllers/
+├── application_controller.rb
+├── concerns
+├── empleados_controller.rb
+└── tareas_controller.rb
+```
+
+
+### Vistas 
+Así mismo los archivos que pueden modificarse para las vistas están en:
+
+```
+$ tree app/views/
+app/views/
+├── empleados
+│   ├── edit.html.erb
+│   ├── _empleado.json.jbuilder
+│   ├── _form.html.erb
+│   ├── index.html.erb
+│   ├── index.json.jbuilder
+│   ├── new.html.erb
+│   ├── show.html.erb
+│   └── show.json.jbuilder
+├── layouts
+│   ├── application.html.erb
+│   ├── mailer.html.erb
+│   └── mailer.text.erb
+└── tareas
+    ├── edit.html.erb
+    ├── _form.html.erb
+    ├── index.html.erb
+    ├── index.json.jbuilder
+    ├── new.html.erb
+    ├── show.html.erb
+    ├── show.json.jbuilder
+    └── _tarea.json.jbuilder
+
+```
+
+

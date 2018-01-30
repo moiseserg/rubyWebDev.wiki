@@ -18,6 +18,13 @@ Para ver una lista completa de tipos de datos soportados por RoR vea . http://ov
 ## Usando scaffold para crear Empleados y Tareas
 
 
+Se creará el modelo Empleado que podrá tener una o más tareas.
+```
+rails generate scaffold Empleado nombre:string direccion:text edad:integer  
+rails generate scaffold Tarea descripcion:string duracion:decimal  lugar:text empleado:references 
+```
+La ejecución de ambas líneas es la siguiente:
+
 ```
 $ rails generate scaffold Empleado nombre:string direccion:text edad:integer   
 Running via Spring preloader in process 18833
@@ -97,3 +104,52 @@ Running via Spring preloader in process 18902
       invoke  scss
    identical    app/assets/stylesheets/scaffolds.scss
 ```
+
+
+Es importante que identifique en las salidas anteriores las migraciones a realizar:
+
+Tanto para **Empleados**
+```
+ create    db/migrate/20180130162814_create_empleados.rb
+```
+
+como para **Tareas**
+```
+ create    db/migrate/20180130162826_create_tareas.rb
+```
+
+El archivo `20180130162814_create_empleados.rb` tiene la información del modelo **Empleados**
+
+```
+class CreateEmpleados < ActiveRecord::Migration[5.1]
+  def change
+    create_table :empleados do |t|
+      t.string :nombre
+      t.text :direccion
+      t.integer :edad
+
+      t.timestamps
+    end
+  end
+end
+```
+
+En el archivo de `20180130162826_create_tareas.rb` note que aparece ya la clave foránea.
+
+```
+class CreateTareas < ActiveRecord::Migration[5.1]
+  def change
+    create_table :tareas do |t|
+      t.string :descripcion
+      t.decimal :duracion
+      t.text :lugar
+      t.references :empleado, foreign_key: true
+
+      t.timestamps
+    end
+  end
+end
+```
+
+
+

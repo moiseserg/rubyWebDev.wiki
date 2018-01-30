@@ -437,7 +437,64 @@ Agregar a **config/application.rb** lo siguiente para cargar los archivos de tra
 	I18n.default_locale = :es
 ```
 
+El siguiente es un fragmento de algunos cambios para poder mostrar el texto **Categorias** en lugar de **Categorium**
+
+
+```
+---
+es:
+  hello: "Hola Mundo"
+  site_title: 'Esta es la versión en español'
+  site_name: 'Mi sitio'
+  welcome: 'Bienvenido a nuestro maravilloso sitio web'
+  categorium: "Categorias"
+
+  activerecord:
+    
+    models:
+      categorium: "Categorias"
+      categoria: 
+        one: "Categoria"
+        other: "Categorias"
+      attributes:
+        categoria:
+          nombre: "nombre"
+    errors:
+      messages:
+        record_invalid: "La validación falló: %{errors}"
+        restrict_dependent_destroy:
+          has_one: El registro no puede ser eliminado pues existe un %{record} dependiente
+          has_many: El registro no puede ser eliminado pues existen %{record} dependientes
+
+```
+
+
+Para esto, el archivo **edit.html.erb** tiene el siguiente código
+
+```
+<h1>Editing <%=t :categorium  %> </h1>
+
+<%=t :hello  %></h1>
+
+<%= render 'form', categorium: @categorium %>
+
+<%= link_to 'Show', @categorium %> |
+<%= link_to 'Back', categoria_path %>
+```
+
+El resultado se muestra en las siguientes imágenes
+
+![locES](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/localeCategorias.png)
+
+![locES](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/localeCategoriasEn.png)
+
+Note que para entrar a las páginas se usa en el url la abreviación del lenguaje: 
+[http://localhost:3000/en/categoria/1/edit](http://localhost:3000/en/categoria/1/edit) y 
+[http://localhost:3000/es/categoria/1/edit](http://localhost:3000/es/categoria/1/edit)
+
+
 Referencias para este tema:
 * [Rails Internationalization (I18n) API](http://guides.rubyonrails.org/v2.3.11/i18n.html)
 * [i18n with Ruby on Rails](https://github.com/svenfuchs/rails-i18n/tree/master/rails/locale/)
 * [Youtube: Working with Internationalization](https://www.youtube.com/watch?v=HLb0hEgrXTc)
+* [Creando un sitio multi idioma con Ruby on Rails (i18n)](https://styde.net/creando-un-sitio-multi-idioma-con-ruby-on-rails-i18n/)

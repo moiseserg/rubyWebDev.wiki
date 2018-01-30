@@ -47,7 +47,7 @@ Como resultado muestra el método de acceso a la ruta (POST, GET, PUT y PATCH) y
 | new_recipe_path |	GET |	 `/recipes/new(.:format)`	| `recipes#new`   Forma para crear una receta  |
 | edit_recipe_path |	GET |	 `/recipes/:id/edit(.:format)`	| `recipes#edit`  Forma para modificar una receta    |
 | recipe_path |	GET |	 `/recipes/:id(.:format)`	| `recipes#show`    Forma para mostrar una receta  |
-
-
-
-
+|  | PATCH	 | `/recipes/:id(.:format)`	| `recipes#update`  Actualización de una receta    |
+|  | PUT	 |`/recipes/:id(.:format)`	| `recipes#update`  Actualización de una receta    |
+|  | DELETE |	 `/recipes/:id(.:format)`	| `recipes#destroy`  Eliminación de una receta     |
+| root_path |	GET |	/	| `recipes#index`    Obtener la lista de recetas  |

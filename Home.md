@@ -22,5 +22,9 @@
 
 ## [Rutas en la aplicación](https://github.com/moiseserg/rubyWebDev/wiki/Rutas-dentro-de-la-aplicaci%C3%B3n)
 
+
+## [Claves foraneas](https://github.com/moiseserg/rubyWebDev/wiki/Asociaciones-entre-modelos-...)
+
+
 ## [Referencias](https://github.com/moiseserg/rubyWebDev/wiki/Referencias)
  

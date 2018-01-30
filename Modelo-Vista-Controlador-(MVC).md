@@ -490,6 +490,14 @@ Note que para entrar a las páginas se usa en el url la abreviación del lenguaj
 [http://localhost:3000/es/categoria/1/edit](http://localhost:3000/es/categoria/1/edit)
 
 
+El único texto que queda en inglés es el siguiente pero puede ser cambiado usando la misma idea en el archivo **es.yml** 
+
+```
+<h1>Editing <%=t :categorium  %> </h1>
+```
+
+
+
 Referencias para este tema:
 * [Rails Internationalization (I18n) API](http://guides.rubyonrails.org/v2.3.11/i18n.html)
 * [i18n with Ruby on Rails](https://github.com/svenfuchs/rails-i18n/tree/master/rails/locale/)

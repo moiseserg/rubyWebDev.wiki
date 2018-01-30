@@ -277,6 +277,29 @@ Suponga que se tienen los siguientes **Empleados** en la BD
 ![Empleados](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/foranea01.png)
 
 
-Al momento de agregar un empleado
+Al momento de agregar un empleado se solicita que se introduzca el identificador del empleado:
 
 ![Empleados](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/foraneasTareas.png)
+
+
+Para averiguar el id del empleado puede usarse la consola (o la interfaz de phpMyAdmin)
+
+```
+$ rails c
+Running via Spring preloader in process 22479
+Loading development environment (Rails 5.1.4)
+irb(main):001:0> Empleado.all
+  Empleado Load (2.5ms)  SELECT  "empleados".* FROM "empleados" LIMIT ?  [["LIMIT", 11]]
+=> #<ActiveRecord::Relation 
+[#<Empleado id: 1, nombre: "Juan Osorio", direccion: "Calle Benito Juárez #33", edad: 23, created_at: "2018-01-30 17:18:50", updated_at: "2018-01-30 17:19:45">, 
+#<Empleado id: 2, nombre: "María Espino", direccion: "Sagrario #22", edad: 31, created_at: "2018-01-30 17:20:10", updated_at: "2018-01-30 17:20:10">]>
+```
+
+Si se ingresa el identificador 1, es posible ingresar la tarea:
+
+![t1](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/tareaForanea.png)
+
+
+Al listar la información aparece lo siguiente:
+
+![t1](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/tareaForanea2.png)

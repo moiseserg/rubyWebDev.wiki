@@ -173,16 +173,13 @@ class Tarea < ApplicationRecord
 end
 ```
 
-Modifique el modelo de Empleados para una relación uno a muchos:
+De manera automática, se genera **app/models/tarea.rb* con la relación belongs_to :empleado, indicando que una tarea pertenece a un empleado. Por otro lado, hay que agregar has_many: tareas al archivo **app/models/empleado.rb**, para completar la relación:
+
 ```ruby
 class Empleado < ApplicationRecord
 	has_many: tareas
 end
 ```
-
-
-
-
 
 
 Recordar que aunque los archivos han sido creados, falta ejecutar los cambios en la base de datos:

@@ -105,6 +105,7 @@ Running via Spring preloader in process 18902
    identical    app/assets/stylesheets/scaffolds.scss
 ```
 
+### Migraciones generadas
 
 Es importante que identifique en las salidas anteriores las migraciones a realizar:
 
@@ -120,7 +121,7 @@ como para **Tareas**
 
 El archivo `20180130162814_create_empleados.rb` tiene la información del modelo **Empleados**
 
-```
+```ruby
 class CreateEmpleados < ActiveRecord::Migration[5.1]
   def change
     create_table :empleados do |t|
@@ -136,7 +137,7 @@ end
 
 En el archivo de `20180130162826_create_tareas.rb` note que aparece ya la clave foránea.
 
-```
+```ruby
 class CreateTareas < ActiveRecord::Migration[5.1]
   def change
     create_table :tareas do |t|
@@ -153,3 +154,57 @@ end
 
 
 
+
+### Modelos generados
+
+
+Los archivos para los modelos generados están en: **app/models/**
+
+```ruby
+class Empleado < ApplicationRecord
+end
+```
+
+Note la relación de Tareas hacia Empleados:
+
+```ruby
+class Tarea < ApplicationRecord
+  belongs_to :empleado
+end
+```
+
+Modifique el modelo de Empleados para una relación uno a muchos:
+```ruby
+class Empleado < ApplicationRecord
+	has_many: tareas
+end
+```
+
+
+
+
+
+
+Recordar que aunque los archivos han sido creados, falta ejecutar los cambios en la base de datos:
+
+```
+$ rake db:migrate 
+== 20180130162814 CreateEmpleados: migrating ==================================
+-- create_table(:empleados)
+   -> 0.0038s
+== 20180130162814 CreateEmpleados: migrated (0.0040s) =========================
+
+== 20180130162826 CreateTareas: migrating =====================================
+-- create_table(:tareas)
+   -> 0.0044s
+== 20180130162826 CreateTareas: migrated (0.0046s) ============================
+```
+
+
+Si desea **deshacer** cierta cantidad de migraciones puede usar la siguiente sintaxis:
+
+```
+rake db:rollback STEP=2 
+```
+
+Donde el valor indicado por *STEP** es el número de pasos a ejecutar hacia atrás.

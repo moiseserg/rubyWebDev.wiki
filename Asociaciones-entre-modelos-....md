@@ -303,3 +303,34 @@ Si se ingresa el identificador 1, es posible ingresar la tarea:
 Al listar la información aparece lo siguiente:
 
 ![t1](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/tareaForanea2.png)
+
+
+Sin embargo, esto implica tener abierta la página de empleados para conocer el **id**. El siguiente código genera una lista desplegable (combo) para poder asignar la tarea a un usuario ingresado.
+
+
+Al final de **app/views/tareas/_form.html.erb** se tiene el siguiente código:
+
+```erb
+  <div class="field">
+    <%= 'Empleado' %>
+    <%= form.text_field :empleado_id, id: :tarea_empleado_id %>
+  </div>
+```
+
+
+Si es reemplazado por el siguiente código
+
+
+```erb
+  <div class="field">
+    <%= form.label :empleado_id %>
+    <%= form.select :empleado_id, options_from_collection_for_select(Empleado.all, 'id', 'nombre', @tarea.empleado_id) %>
+  </div>
+
+```
+
+Y se obtiene una lista desplegable con el nombre de los empleados:
+
+![t1](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/selectForaneas.png)
+
+

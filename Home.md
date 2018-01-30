@@ -16,6 +16,7 @@
 
 ## [Modelo Vista controlador](https://github.com/moiseserg/rubyWebDev/wiki/Modelo-Vista-Controlador-(MVC))
 * [Validaciones](https://github.com/moiseserg/rubyWebDev/wiki/Modelo-Vista-Controlador-(MVC)#validaciones)
+* [Internacionalización (lenguajes)](https://github.com/moiseserg/rubyWebDev/wiki/Modelo-Vista-Controlador-(MVC)#internacionalizaci%C3%B3n)
 
 ## [Migraciones](https://github.com/moiseserg/rubyWebDev/wiki/Migraciones)
 

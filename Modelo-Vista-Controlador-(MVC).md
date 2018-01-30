@@ -437,3 +437,7 @@ Agregar a **config/application.rb** lo siguiente para cargar los archivos de tra
 	I18n.default_locale = :es
 ```
 
+Referencias para este tema:
+* [Rails Internationalization (I18n) API](http://guides.rubyonrails.org/v2.3.11/i18n.html)
+* [i18n with Ruby on Rails](https://github.com/svenfuchs/rails-i18n/tree/master/rails/locale/)
+* [Youtube: Working with Internationalization](https://www.youtube.com/watch?v=HLb0hEgrXTc)

@@ -16,6 +16,22 @@ Rails.application.routes.draw do
 end
 ```
 
+Para ello,  se agregó la línea  que indica que cuando se cargue la raíz del proyecto se ejecute http://localhost:3000/recipes de manera interna.
+
+![rootApp](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/rootApp.png)
 
 
-Para ello, en la figura 14 se agregó la linea 9 que indica que cuando se cargue la raíz del proyecto se ejecute http://localhost:3000/empleados de manera interna.
+
+Como se pudo observar 
+
+```
+http://localhost:3000/recipes
+```
+
+es generado por scaffold de manera automática usando http://localhost:3000/  y el nombre del modelo en plural. Al haber modificado la ruta por default de **root**,  tanto  http://localhost:3000 y http://localhost:3000/recipes  muestran la misma información.
+
+
+
+
+
+

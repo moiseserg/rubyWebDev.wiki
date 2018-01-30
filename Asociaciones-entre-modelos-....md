@@ -334,6 +334,29 @@ Y se obtiene una lista desplegable con el nombre de los empleados:
 ![t1](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/selectForaneas.png)
 
 
+### Forma Show de tareas
+
+Al mostrar un empleado, aún se aprecia la referencia al empleado, para mostrar el id del empleado puede modificar el archivo **/app/views/tareas/show.html.erb**
+
+
+```erb
+<p>
+  <strong>Empleado:</strong>
+  <%= @tarea.empleado %>
+</p>
+```
+
+y colocar el siguiente código:
+
+```erb
+<p>
+  <strong>Empleado:</strong>
+  <%= @tarea.empleado_id %>
+</p>
+```
+
+
+
 
 
 Mayores detalles en: http://guides.rubyonrails.org/association_basics.html

@@ -334,3 +334,7 @@ Y se obtiene una lista desplegable con el nombre de los empleados:
 ![t1](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/selectForaneas.png)
 
 
+
+
+Mayores detalles en: http://guides.rubyonrails.org/association_basics.html
+

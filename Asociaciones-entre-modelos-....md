@@ -1,0 +1,99 @@
+Las asociaciones entre modelos (Active Record Associations, ARA) en Ruby on Rails (RoR)  permiten establecer relaciones entre diversos modelos, por ejemplo que un empleado tiene muchas tareas, un libro tiene muchos capítulos, un médico tiene muchos pacientes, pero también cada paciente puede tener más de un médico asignado, o que al paciente se le puede asignar uno o más medicamentos.
+
+Rails soporta las siguientes asociaciones:
+* 	 belongs_to
+* 	 has_one
+* 	 has_many
+* 	 has_many :through
+* 	 has_one :through
+* 	 has_and_belongs_to_many
+
+Se realizará la siguiente asociación mencionada al inicio de este documento un empleado tiene muchas tareas. Para cada tarea tendrá como atributos:
+* 	 descripcion: string
+* 	 duracion:numerico
+* 	 lugar: text
+
+Para ver una lista completa de tipos de datos soportados por RoR vea . http://overooped.com/post/100354794/ruby-script-generate-scaffold-types
+
+## Usando scaffold para crear Empleados y Tareas
+
+
+```
+$ rails generate scaffold Empleado nombre:string direccion:text edad:integer   
+Running via Spring preloader in process 18833
+      invoke  active_record
+      create    db/migrate/20180130162814_create_empleados.rb
+      create    app/models/empleado.rb
+      invoke    test_unit
+      create      test/models/empleado_test.rb
+      create      test/fixtures/empleados.yml
+      invoke  resource_route
+       route    resources :empleados
+      invoke  scaffold_controller
+      create    app/controllers/empleados_controller.rb
+      invoke    erb
+      create      app/views/empleados
+      create      app/views/empleados/index.html.erb
+      create      app/views/empleados/edit.html.erb
+      create      app/views/empleados/show.html.erb
+      create      app/views/empleados/new.html.erb
+      create      app/views/empleados/_form.html.erb
+      invoke    test_unit
+      create      test/controllers/empleados_controller_test.rb
+      invoke    helper
+      create      app/helpers/empleados_helper.rb
+      invoke      test_unit
+      invoke    jbuilder
+      create      app/views/empleados/index.json.jbuilder
+      create      app/views/empleados/show.json.jbuilder
+      create      app/views/empleados/_empleado.json.jbuilder
+      invoke  test_unit
+      create    test/system/empleados_test.rb
+      invoke  assets
+      invoke    coffee
+      create      app/assets/javascripts/empleados.coffee
+      invoke    scss
+      create      app/assets/stylesheets/empleados.scss
+      invoke  scss
+   identical    app/assets/stylesheets/scaffolds.scss
+
+
+$ rails g scaffold Tarea descripcion:string duracion:decimal  lugar:text empleado:references
+Running via Spring preloader in process 18902
+      invoke  active_record
+
+      create    db/migrate/20180130162826_create_tareas.rb
+      create    app/models/tarea.rb
+      invoke    test_unit
+      create      test/models/tarea_test.rb
+      create      test/fixtures/tareas.yml
+      invoke  resource_route
+       route    resources :tareas
+      invoke  scaffold_controller
+      create    app/controllers/tareas_controller.rb
+      invoke    erb
+      create      app/views/tareas
+      create      app/views/tareas/index.html.erb
+      create      app/views/tareas/edit.html.erb
+      create      app/views/tareas/show.html.erb
+      create      app/views/tareas/new.html.erb
+      create      app/views/tareas/_form.html.erb
+      invoke    test_unit
+      create      test/controllers/tareas_controller_test.rb
+      invoke    helper
+      create      app/helpers/tareas_helper.rb
+      invoke      test_unit
+      invoke    jbuilder
+      create      app/views/tareas/index.json.jbuilder
+      create      app/views/tareas/show.json.jbuilder
+      create      app/views/tareas/_tarea.json.jbuilder
+      invoke  test_unit
+      create    test/system/tareas_test.rb
+      invoke  assets
+      invoke    coffee
+      create      app/assets/javascripts/tareas.coffee
+      invoke    scss
+      create      app/assets/stylesheets/tareas.scss
+      invoke  scss
+   identical    app/assets/stylesheets/scaffolds.scss
+```

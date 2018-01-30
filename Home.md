@@ -20,5 +20,7 @@
 
 ## [Migraciones](https://github.com/moiseserg/rubyWebDev/wiki/Migraciones)
 
+## [Rutas en la aplicación](https://github.com/moiseserg/rubyWebDev/wiki/Rutas-dentro-de-la-aplicaci%C3%B3n)
+
 ## [Referencias](https://github.com/moiseserg/rubyWebDev/wiki/Referencias)
  

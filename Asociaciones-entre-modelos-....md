@@ -269,3 +269,14 @@ app/views/
 ```
 
 
+### Creación de una tarea que está asociada a un empleado
+
+Suponga que se tienen los siguientes **Empleados** en la BD
+
+
+![Empleados](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/foranea01.png)
+
+
+Al momento de agregar un empleado
+
+![Empleados](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/foraneasTareas.png)

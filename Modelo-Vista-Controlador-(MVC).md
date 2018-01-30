@@ -482,14 +482,11 @@ Para esto, el archivo **edit.html.erb** tiene el siguiente código
 <%= link_to 'Back', categoria_path %>
 ```
 
-El resultado se muestra en las siguientes imágenes
+El resultado se muestra en la siguiente imagen
 
 ![locES](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/localeCategorias.png)
 
-![locES](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/localeCategoriasEn.png)
-
 Note que para entrar a las páginas se usa en el url la abreviación del lenguaje: 
-[http://localhost:3000/en/categoria/1/edit](http://localhost:3000/en/categoria/1/edit) y 
 [http://localhost:3000/es/categoria/1/edit](http://localhost:3000/es/categoria/1/edit)
 
 

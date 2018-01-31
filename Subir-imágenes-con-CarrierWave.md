@@ -184,9 +184,11 @@ class Product < ApplicationRecord
 end
 ```
 
-* El método `mount_uploader`   permite hacer la carga de  `:image` ligada con el `ImageUploader`
+* El método `mount_uploader`   permite hacer la carga de  `:image` (del modelo **Producto**) ligada con el `ImageUploader`
 
 
 Como se había definido una imagen por default para los modelos que no tengan la imagen, se copia alguna imagen con el nombre especificado a la carpeta **app/assets/images**.
 
  
+
+

@@ -357,6 +357,75 @@ y colocar el siguiente código:
 
 
 
+Para mostrar las tareas se ingresa a http://localhost:3000/tareas 
+
+![t01](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/showTareas01.png)
+
+Pero se aprecia que no aparecen las personas, sino una referencia al objeto. Para mostrar las personas según la siguiente figura:
+
+![t01](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/showTareas02.png)
+
+Agregue una referencia a empleados con la siguiente línea:
+
+```erb
+  <% @empleados = Empleado.all %>
+```
+
+
+Cambiar:
+```erb
+        <td><%= tarea.empleado %></td>
+```
+
+por
+
+```erb
+        <td><%= @empleados.find(tarea.empleado_id).nombre %></td>
+```
+
+
+El código final queda con el siguiente contenido:
+
+```
+<p id="notice"><%= notice %></p>
+
+<h1>Tareas</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Descripcion</th>
+      <th>Duracion</th>
+      <th>Lugar</th>
+      <th>Empleado</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @empleados = Empleado.all %>
+
+    <% @tareas.each do |tarea| %>
+      <tr>
+        <td><%= tarea.descripcion %></td>
+        <td><%= tarea.duracion %></td>
+        <td><%= tarea.lugar %></td>
+        <td><%= @empleados.find(tarea.empleado_id).nombre %></td>
+        <td><%= link_to 'Show', tarea %></td>
+        <td><%= link_to 'Edit', edit_tarea_path(tarea) %></td>
+        <td><%= link_to 'Destroy', tarea, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Tarea', new_tarea_path %>
+
+```
+
+
 
 
 Mayores detalles en: http://guides.rubyonrails.org/association_basics.html

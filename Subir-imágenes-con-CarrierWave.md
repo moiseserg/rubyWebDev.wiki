@@ -243,7 +243,7 @@ En el archivo **app/views/product/index.html.erb**, la línea ` <% @products.eac
 
 Para agregar el componente HTML que permite seleccionar una imagen para ser subida al servidor:
 
-![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier00.png)
+![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier04.png)
 
 
 En el elemento que permite definir la imagen  (definida como string en el scaffold):

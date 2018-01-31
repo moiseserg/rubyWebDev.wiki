@@ -205,8 +205,7 @@ Para poder visualizar la imagen (en este caso la imagen que se estableció por d
 
 
 Se requiere escribir la siguiente línea:
-`  <%= image_tag @product.image.thumb.url %>
-`
+`  <%= image_tag @product.image.thumb.url %>`
  en el archivo **app/views/products/show.html.erb** o en donde se desee mostrar la imagen almacenada.
 
 ```erb
@@ -216,5 +215,5 @@ Se requiere escribir la siguiente línea:
   <%= image_tag @product.image.thumb.url %>
 </p>
 ```
-
+note que realmente se debe eliminar `  <%= @product.image %>` ya que en general sólo se requiere la imagen no su **URL**.
 

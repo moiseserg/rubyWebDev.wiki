@@ -239,7 +239,7 @@ En el archivo **app/views/product/index.html.erb**, la línea ` <% @products.eac
 
 ```
 
-### Subiendo imágenes
+### Subiendo imágenes usando *file form*
 
 Para agregar el componente HTML que permite seleccionar una imagen para ser subida al servidor:
 
@@ -264,4 +264,18 @@ Cambiarlo a un formulario para subir archivos:
   </div>
 ```
 
+
+### Usando el uploader
+
+* Subiendo la imagen usando el file chooser
+
+![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier04b.png)
+
+* Después de ingresar la información, se muestra (show) el registro ingresado
+
+![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier05.png)
+
+* Finalmente, se puede listar usando http://localhost:3000/products
+
+![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier06.png)
 

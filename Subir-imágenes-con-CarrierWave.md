@@ -168,5 +168,25 @@ para poder utilizar la gema *mini_magic*
 ```
 
 
+### Configurando el Modelo Imagen
+
+Se generará un modelo que corresponderá  a un producto, regresando al ejemplo de las pizzas:
+
+```
+rails g scaffold Product name:string description:text price:float  quantity:integer image:string
+```
+
+Después de  generar el modelo, se modifica en **app/models/product.rb** el archivo quedando:
+
+```
+class Product < ApplicationRecord
+	mount_uploader :image ImageUploader
+end
+```
+
+* El método `mount_uploader`   permite hacer la carga de  `:image` ligada con el `ImageUploader`
 
 
+Como se había definido una imagen por default para los modelos que no tengan la imagen, se copia alguna imagen con el nombre especificado a la carpeta **app/assets/images**.
+
+ 

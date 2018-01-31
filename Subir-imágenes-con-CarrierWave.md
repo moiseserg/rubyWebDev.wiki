@@ -180,7 +180,7 @@ Después de  generar el modelo, se modifica en **app/models/product.rb** el arch
 
 ```
 class Product < ApplicationRecord
-	mount_uploader :image ImageUploader
+	mount_uploader :image, ImageUploader
 end
 ```
 
@@ -189,6 +189,32 @@ end
 
 Como se había definido una imagen por default para los modelos que no tengan la imagen, se copia alguna imagen con el nombre especificado a la carpeta **app/assets/images**.
 
- 
+Si se sube una imagen:
+
+![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier00.png)
+
+
+Cuando se muestre se verá la cadena asociada al campo de imagen:
+
+![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier01.png)
+
+
+Para poder visualizar la imagen (en este caso la imagen que se estableció por default
+
+![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier02.png)
+
+
+Se requiere escribir la siguiente línea:
+`  <%= image_tag @product.image.thumb.url %>
+`
+ en el archivo **app/views/products/show.html.erb** o en donde se desee mostrar la imagen almacenada.
+
+```erb
+<p>
+  <strong>Image:</strong>
+  <%= @product.image %>
+  <%= image_tag @product.image.thumb.url %>
+</p>
+```
 
 

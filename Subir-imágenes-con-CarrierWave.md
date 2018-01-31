@@ -217,3 +217,27 @@ Se requiere escribir la siguiente línea:
 ```
 note que realmente se debe eliminar `  <%= @product.image %>` ya que en general sólo se requiere la imagen no su **URL**.
 
+
+En el archivo **app/views/product/index.html.erb**, la línea ` <% @products.each do |product| %>` hace un ciclo sobre todos los elementos del modelo **Producto** donde se puede accesder a  cada instancia usando la variable **product**, por lo que para mostrar la imagen se coloca la línea `<td><%= image_tag product.image.url %></td>` si se desea la imagen original, o de otra forma por ejemplo `<td><%= image_tag product.image.thumb.url %></td>`  si se desea usar la miniatura creada.
+
+
+```
+ <tbody>
+    <% @products.each do |product| %>
+      <tr>
+        <td><%= product.name %></td>
+        <td><%= product.description %></td>
+        <td><%= product.price %></td>
+        <td><%= product.quantity %></td>
+        <td><%= image_tag product.image.url %></td>
+        <td><%= link_to 'Show', product %></td>
+        <td><%= link_to 'Edit', edit_product_path(product) %></td>
+        <td><%= link_to 'Destroy', product, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+
+```
+
+### Subiendo imágenes
+

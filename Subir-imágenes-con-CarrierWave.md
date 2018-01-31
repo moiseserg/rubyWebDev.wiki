@@ -241,3 +241,27 @@ En el archivo **app/views/product/index.html.erb**, la línea ` <% @products.eac
 
 ### Subiendo imágenes
 
+Para agregar el componente HTML que permite seleccionar una imagen para ser subida al servidor:
+
+![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier00.png)
+
+
+En el elemento que permite definir la imagen  (definida como string en el scaffold):
+
+```erb
+<div class="field">
+    <%= form.label :image %>
+    <%= form.text_field :image, id: :product_image %>
+  </div>
+```
+
+Cambiarlo a un formulario para subir archivos:
+
+```erb
+ <div class="field">
+    <%= form.label :image %>
+    <%= form.file_field :image, id: :product_image %>
+  </div>
+```
+
+

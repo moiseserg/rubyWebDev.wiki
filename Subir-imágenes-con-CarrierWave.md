@@ -279,3 +279,6 @@ Cambiarlo a un formulario para subir archivos:
 
 ![c00](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/carrier06.png)
 
+
+
+Un video muy util [Curso de Ruby on Rails, Subir imagenes](https://github.com/moiseserg/rubyWebDev/wiki/Subir-im%C3%A1genes-con-CarrierWave)

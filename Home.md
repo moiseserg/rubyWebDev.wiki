@@ -25,6 +25,8 @@
 
 ## [Claves foraneas](https://github.com/moiseserg/rubyWebDev/wiki/Asociaciones-entre-modelos-...)
 
+## [Subir imágenes con carrierwave](https://github.com/moiseserg/rubyWebDev/wiki/Subir-im%C3%A1genes-con-CarrierWave)
+
 
 ## [Referencias](https://github.com/moiseserg/rubyWebDev/wiki/Referencias)
  

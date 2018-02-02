@@ -22,4 +22,17 @@ gem 'jquery-rails'
 gem 'popper_js', '~> 1.12.9'
 ```
 
-3. 
+3. Crear un modelo para las categorias y los productos que están asociados a una categoria:
+
+
+```
+rails generate scaffold Cat nombre:string 
+rails generate scaffold Product nombre:string descripcion:string precio:decimal  imagen:string cantidad:integer cat:references 
+```
+
+Hacer las migraciones necesarias en la base de datos.
+
+```
+rake db:migrate
+```
+

@@ -36,3 +36,25 @@ Hacer las migraciones necesarias en la base de datos.
 rake db:migrate
 ```
 
+4. Agregar algunas categorias
+
+![nuevo product](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/categorias.png)
+
+
+
+5. Modificar los archivos necesarios para crear un formulario que permita crear nuevos productos con las categorías asociadas:
+
+![nuevo product](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/nuevoProducto.png)
+
+
+6. Agregar la gema CarrierWave
+
+```
+gem 'carrierwave'
+gem 'mini_magick'
+
+```
+
+Modificar **productos** para poder subir imágenes usando este controlador
+
+

@@ -72,3 +72,7 @@ Deberá visualizarse algo como:
 
 ![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/i18nNuevoProducto.png)
 
+
+
+9. Aplicar estilos de bootstrap a la visualización de la lista de pizzas.
+

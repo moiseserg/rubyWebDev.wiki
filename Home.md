@@ -31,5 +31,5 @@
 ## [Referencias](https://github.com/moiseserg/rubyWebDev/wiki/Referencias)
  
 
-Su mini proyecto usando RoR:
-## [Proyecto](https://github.com/moiseserg/rubyWebDev/wiki/Proyecto-Menu-de-Pizzeria)
+
+## [Proyecto usando RoR:](https://github.com/moiseserg/rubyWebDev/wiki/Proyecto-Menu-de-Pizzeria)

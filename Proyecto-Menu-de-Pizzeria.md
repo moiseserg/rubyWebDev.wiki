@@ -64,4 +64,6 @@ Modificar **productos** para poder subir imágenes usando este controlador de ta
 
 ![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/nuevoProducto02.png)
 
+Deberá visualizarse algo como:
+![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/listaProductos.png)
 

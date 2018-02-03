@@ -60,10 +60,15 @@ Modificar **productos** para poder subir imágenes usando este controlador de ta
 ![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/productosPizzas.png)
 
 
-6.1 Agregar un selector de archivos (File chooser) en la forma (form) de productos
+7. Agregar un selector de archivos (File chooser) en la forma (form) de productos
 
 ![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/nuevoProducto02.png)
 
 Deberá visualizarse algo como:
 ![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/listaProductos.png)
+
+
+8. Configurar la internacionalización i18n.
+
+![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/i18nNuevoProducto.png)
 

@@ -55,6 +55,13 @@ gem 'mini_magick'
 
 ```
 
-Modificar **productos** para poder subir imágenes usando este controlador
+Modificar **productos** para poder subir imágenes usando este controlador de tal forma que se puedan agregar imágenes de pizzas a cada producto:
+
+![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/productosPizzas.png)
+
+
+6.1 Agregar un selector de archivos (File chooser) en la forma (form) de productos
+
+![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/nuevoProducto02.png)
 
 

@@ -76,3 +76,8 @@ Deberá visualizarse algo como:
 
 9. Aplicar estilos de bootstrap a la visualización de la lista de pizzas.
 
+![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/menuPizzeria.png)
+
+10. Así mismo para mostrar la información de cada producto.
+
+![pi](https://github.com/moiseserg/rubyWebDev/blob/master/imgs/Producto.png)
